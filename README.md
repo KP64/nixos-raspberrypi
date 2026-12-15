@@ -114,10 +114,16 @@ imports = with nixos-raspberrypi.nixosModules; [
   # Base board support modules
   <board>.base
 
-  # (Potentially) All boards
-  usb-gadget-ethernet # Configures USB Gadget/Ethernet - Ethernet emulation over USB
-  <board>.wireless  # Optional `brcmfmac` wifi kernel module
-                    # configuration as provided by firmware-nonfree
+  # Configures USB Gadget/Ethernet - Ethernet emulation over USB, enable with
+  # `hardware.raspberry-pi.usb-gadget-ethernet.enable = true;`
+  <board>.usb-gadget-ethernet
+
+  # Optional `brcmfmac` wifi kernel module configuration
+  # as provided by firmware-nonfree, enable with
+  # `hardware.raspberry-pi.wireless.brcmfmac-options.enable = true;`
+  <board>.wireless
+
+  # Enable with `hardware.raspberry-pi.bluetooth.enable = true;`
   <board>.bluetooth
 
   # RPi4:
@@ -188,11 +194,6 @@ The flake provides installation SD card images for Raspberry Pi Zero2, 3, 4, and
 
 Note: these images are mutable, i.e. they're suitable to be used both as an installation media, and as a ready to use system on the sd-card. The partition table will be expanded to use all the available space during the first boot.
 This can helpful for boards with a single storage device option, like RPi Zero/Zero 2.
-
-> [!TIP]
-> installer images use new generational bootloader for RPi5 by default (see #60),
-> to keep that in your configuration, set `boot.loader.raspberry-pi.bootloader = "kernel"`.
-> This is _recommended_ for new installations.
 
 See `nixosConfigurations.rpi{02,4,5}-installer` in `flake.nix`.
 
